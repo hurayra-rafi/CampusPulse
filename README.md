@@ -111,24 +111,6 @@ Relationship summary: `users 1 — many registrations`; `events 1 — many regis
 
 All write requests use POST. Search and category filtering use GET because they do not change server data.
 
-## 7. Presentation demo flow
-
-1. Open the home page and explain the problem: campus information is scattered.
-2. Search for **AI** and choose the **Technology** category.
-3. Open **Build the Future: AI & Innovation Summit** and point out venue, schedule, and remaining seats.
-4. Sign in with the student demo account, register, and open **My events**.
-5. Cancel the registration and show that the event remains in the list with a Cancelled state. Re-register to demonstrate the status transition.
-6. Sign out; sign in with the admin account; open **Admin studio**.
-7. Create a short sample event, edit its title or capacity, publish it, then delete it if appropriate. Return to the home page to show the published event.
-
-## 8. Troubleshooting
-
-- **Database connection error:** confirm MySQL is running and the host, port, database name, username, and password in `config/database.php` are correct.
-- **404 page:** ensure the extracted project folder is exactly `C:\xampp\htdocs\campuspulse` and use `http://localhost/campuspulse/`.
-- **Blank page / PHP error:** check the Apache error log in XAMPP. Confirm PHP 8+ is enabled with the `pdo_mysql` extension.
-- **No event cards:** import the provided SQL again or use the admin account to publish events. Seed dates are future-dated for the supplied classroom demo dataset.
-- **Fonts do not load:** the page uses fallback fonts; Google Fonts requires an internet connection but is not necessary for functionality.
-
 ## 9. Important deployment note
 
 This is a classroom prototype, not a production-ready university registration service. A real deployment should use HTTPS, environment-based secrets, verified university email, rate limiting, audit logs, privacy and retention rules approved by the institution, backups, and a reviewed administrator provisioning process. Do not use the demo credentials on a public server.
