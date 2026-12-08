@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "\.(sql|md|docx|png)$">
+    Require all denied
+</FilesMatch>

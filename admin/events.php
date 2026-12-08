@@ -1,0 +1,10 @@
+<?php
+require_once __DIR__ . '/../includes/functions.php';
+require_admin();
+$events = db()->query("SELECT e.*, (SELECT COUNT(*) FROM registrations r WHERE r.event_id = e.id AND r.status = 'active') AS registered_count FROM events e ORDER BY e.event_date DESC")->fetchAll();
+$page_title = 'Manage events';
+require __DIR__ . '/../includes/header.php';
+?>
+<section class="page-intro admin-page-intro"><div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> ADMIN STUDIO / EVENTS</div><div class="intro-flex"><div><h1>All the <em>happenings.</em></h1><p>Create, update, publish, or remove events from the student calendar.</p></div><a class="button button-primary" href="<?= e(url('admin/event-form.php')) ?>">＋ New event</a></div></section>
+<section class="admin-content admin-list-content"><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>EVENT</th><th>DATE</th><th>CAPACITY</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody><?php foreach ($events as $event): ?><tr><td><strong><?= e($event['title']) ?></strong><small><?= e($event['category']) ?> · <?= e($event['venue']) ?></small></td><td><?= e(format_date($event['event_date'], 'M j, Y')) ?><small><?= e(format_time($event['event_date'])) ?></small></td><td><?= (int)$event['registered_count'] ?> / <?= (int)$event['capacity'] ?></td><td><span class="status-pill <?= $event['status'] === 'published' ? 'status-active' : 'status-cancelled' ?>"><?= e(ucfirst($event['status'])) ?></span></td><td><div class="table-actions"><a class="table-action" href="<?= e(url('admin/event-form.php?id=' . (int)$event['id'])) ?>">Edit</a><form method="post" action="<?= e(url('admin/delete-event.php')) ?>" onsubmit="return confirm('Delete this event and its registration records?')"><input type="hidden" name="_token" value="<?= e(csrf_token()) ?>"><input type="hidden" name="event_id" value="<?= (int)$event['id'] ?>"><button class="table-action danger-action" type="submit">Delete</button></form></div></td></tr><?php endforeach; ?></tbody></table></div></section>
+<?php require __DIR__ . '/../includes/footer.php'; ?>
